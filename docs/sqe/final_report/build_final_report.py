@@ -147,6 +147,11 @@ def build_html(rolls, section, pages=None):
                 continue
             num = f"{chap}.{len(evidence) + 1}"
             figs.append((f"Figure {num}", cap))
+            if p.suffix == ".txt":       # tool output as text (unchanged), not as an image
+                body_txt = html.escape(p.read_text(encoding="utf-8"))
+                evidence.append(f'<figure><pre style="text-align:left;font-size:7.6pt">{body_txt}</pre>'
+                                f'<figcaption><b>Figure {num}.</b> {html.escape(cap)}</figcaption></figure>')
+                continue
             evidence.append(f'<figure><img src="{p.as_uri()}"><figcaption><b>Figure {num}.</b> '
                             f'{html.escape(cap)}</figcaption></figure>')
         if evidence:
