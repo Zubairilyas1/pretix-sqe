@@ -41,17 +41,22 @@ with scopes_disabled():
         q = Quota.objects.create(event=ev, name="VIP Quota", size=1)
         q.items.add(vip)
 
-    organizer = User.objects.filter(email="organizer@sqe.test").first() or \
-        User.objects.create_user("organizer@sqe.test", "Sqe-Organizer-2026!", fullname="SQE Organizer")
+    # the three team members (local test instance only); one shared local password
+    PW = "SqeTeam-2026!"
+    def user(email, name):
+        u = User.objects.filter(email=email).first() or User.objects.create_user(email, PW, fullname=name)
+        return u
+    zubair = user("i243142@isb.nu.edu.pk", "Zubair")
+    tawassul = user("i243100@isb.nu.edu.pk", "Tawassul Akbar")
+    sami = user("i243070@isb.nu.edu.pk", "Samiullah")
+    zubair.is_staff = True          # instance administrator
+    zubair.save()
     t, _ = Team.objects.get_or_create(organizer=org, name="Organizers", defaults={
         "all_events": True, "all_event_permissions": True, "all_organizer_permissions": True})
-    t.members.add(organizer)
-
-    viewer = User.objects.filter(email="viewer@sqe.test").first() or \
-        User.objects.create_user("viewer@sqe.test", "Sqe-Viewer-2026!", fullname="SQE Viewer")
+    t.members.add(zubair, tawassul)
     vt, _ = Team.objects.get_or_create(organizer=org, name="Viewers (read-only orders)",
                                        defaults={"all_events": True})
     vt.limit_event_permissions = {"event.orders:read": True}
     vt.save()
-    vt.members.add(viewer)
+    vt.members.add(sami)
     print("seeded", org.slug, ev.slug, "vip item", vip.pk)

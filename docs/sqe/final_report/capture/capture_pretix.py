@@ -23,6 +23,8 @@ PY = str(REPO / ".venv/Scripts/python.exe")
 BASE = "http://localhost:8001"
 EV = "/control/event/sqe-org/sqe-conf"
 SHOP = f"{BASE}/sqe-org/sqe-conf/"
+ZUBAIR, TAWASSUL, SAMI = "i243142@isb.nu.edu.pk", "i243100@isb.nu.edu.pk", "i243070@isb.nu.edu.pk"
+PW = "SqeTeam-2026!"   # local test instance only (seed_screens.py)
 ORDER_RE = re.compile(r"/order/(?P<code>[A-Z0-9]+)/(?P<secret>[a-z0-9]+)/")
 ENV = {**os.environ, "PRETIX_CONFIG_FILE": str(HERE / "screens_pretix.cfg"), "PERF_PORT": "8001",
        "DJANGO_SETTINGS_MODULE": "pretix.settings"}
@@ -74,7 +76,7 @@ def save(page):
 def checkout(page, shot=None):
     page.get_by_role("button", name=re.compile("Proceed with checkout", re.I)).click()
     page.wait_for_url("**/checkout/questions/**")
-    page.fill("input[name=email]", "customer@sqe.test")
+    page.fill("input[name=email]", SAMI)
     if shot:
         shot("w2_03_contact_details")
     page.click("main form button[type=submit].btn-primary")
@@ -101,16 +103,25 @@ def run():
         page = ctx.new_page()
         shot = Shots(page)
 
-        # ---------------- W1: organizer ----------------
+        # ---------------- system overview: Zubair (instance administrator) ----------------
+        zp = b.new_context(viewport={"width": 1366, "height": 860}, locale="en-US").new_page()
+        zshot = Shots(zp)
+        zp.goto(f"{BASE}/control/login")
+        zp.fill("input[name=email]", ZUBAIR)
+        zp.fill("input[name=password]", PW)
+        zshot("w1_01_login")
+        zp.click("button[type=submit]")
+        zp.wait_for_url(f"{BASE}/control/")
+        zshot("w1_02_control_dashboard")
+        zp.goto(f"{BASE}{EV}/")
+        zshot("w1_03_event_dashboard")
+
+        # ---------------- W1 and back office: Tawassul (organizer) ----------------
         page.goto(f"{BASE}/control/login")
-        page.fill("input[name=email]", "organizer@sqe.test")
-        page.fill("input[name=password]", "Sqe-Organizer-2026!")
-        shot("w1_01_login")
+        page.fill("input[name=email]", TAWASSUL)
+        page.fill("input[name=password]", PW)
         page.click("button[type=submit]")
         page.wait_for_url(f"{BASE}/control/")
-        shot("w1_02_control_dashboard")
-        page.goto(f"{BASE}{EV}/")
-        shot("w1_03_event_dashboard")
 
         page.goto(f"{BASE}{EV}/items/add")
         page.fill("#id_name_0", "General Admission Ticket")
@@ -206,8 +217,8 @@ def run():
         viewer = b.new_context(viewport={"width": 1366, "height": 860}, locale="en-US").new_page()
         vshot = Shots(viewer)
         viewer.goto(f"{BASE}/control/login")
-        viewer.fill("input[name=email]", "viewer@sqe.test")
-        viewer.fill("input[name=password]", "Sqe-Viewer-2026!")
+        viewer.fill("input[name=email]", SAMI)
+        viewer.fill("input[name=password]", PW)
         viewer.click("button[type=submit]")
         viewer.wait_for_url(f"{BASE}/control/")
         viewer.goto(f"{BASE}{EV}/orders/")
