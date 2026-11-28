@@ -2,12 +2,16 @@
 
 [![SQE CI Quality Gate](https://github.com/Zubairilyas1/pretix-sqe/actions/workflows/sqe_quality_gate.yml/badge.svg?branch=main)](https://github.com/Zubairilyas1/pretix-sqe/actions/workflows/sqe_quality_gate.yml)
 
-> **Academic project notice.** This repository is a university course project (SE3002 Software Quality Engineering,
-> Fall 2026, Section B). It contains a copy of the open-source ticketing system **[pretix](https://pretix.eu/)**
-> (upstream: https://github.com/pretix/pretix), used **only as a system under test for academic purposes**. It is
-> **not** an official, authorised or supported distribution of pretix, and it is not operated as a service. pretix is
-> developed by pretix GmbH and its contributors; all credit for pretix itself belongs to them. The original pretix
-> README is kept unchanged in [`README.rst`](README.rst) and the licence in [`LICENSE`](LICENSE).
+> **Modified version of pretix for an academic project.** This repository is a **modified version** of the
+> open-source ticketing system **[pretix](https://pretix.eu/)** (upstream: https://github.com/pretix/pretix), made
+> **only for our university Software Quality Engineering project** (SE3002, Fall 2026, Section B). It was copied from
+> pretix at commit `c0d887738b6c` on **25 November 2026** and modified between **25 and 28 November 2026**; the
+> changes to pretix itself are listed in [section 2](#2-upstream-licence-and-modifications). It is **not** an
+> official, authorised or supported distribution of pretix and it is not operated as a service. pretix is developed
+> by pretix GmbH and its contributors; all credit for pretix itself belongs to them. This modified version is
+> released under the same licence as pretix (GNU AGPL v3 with the pretix additional terms, see [`LICENSE`](LICENSE));
+> the original pretix README is kept unchanged in [`README.rst`](README.rst). The repository is kept only for the
+> assessment of the course and will be deleted afterwards.
 
 ## Contents
 1. [About the project](#1-about-the-project)
