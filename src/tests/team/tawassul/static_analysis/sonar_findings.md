@@ -75,3 +75,22 @@ cd src
 ../.venv/Scripts/python tests/team/tawassul/static_analysis/sonar_scan.py --export-only
 ```
 SonarQube's first start takes 5–10 minutes on a laptop. The script reuses a running instance.
+
+## Re-run with the CI version (28 Nov 2026)
+For the report screenshots the same four files were analysed again with **SonarQube Community Build
+25.1.0.102122**, the image used by CI Gate 4 (`docs/sqe/final_report/capture/capture_sonar.py`, figures in chapter 2
+of the final report):
+
+| Measure | 26 Nov run (table above) | 28 Nov run, 25.1 |
+| :--- | :-: | :-: |
+| Lines of code | 7 701 | 7.7k |
+| Reliability (bugs) | 3, rating C | 3, rating C |
+| Security (vulnerabilities / hotspots) | 0 / 0, A | 0 / 0, A |
+| Maintainability | 5 code smells, A | 131 open issues, A |
+| Duplication | 1.2 % | 1.2 % |
+
+Size, reliability (3 bugs, rating C), security and duplication agree. The maintainability count differs; the most
+likely reason is that the two versions use different rule sets and issue models (25.1 runs in "Multi-Quality Rule"
+mode, shown in the screenshots, and counts maintainability issues of its own Python profile). The maintainability
+rating is A in both runs, so the conclusions of this document do not change. The individual reliability issues of the
+25.1 run were not compared one by one with the table above.
