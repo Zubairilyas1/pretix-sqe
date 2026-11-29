@@ -19,13 +19,13 @@ from ..flows import buy
 pytestmark = pytest.mark.django_db(transaction=True)
 
 EV = "/control/event/sqe-org/sqe-conf"
-VIEWER_EMAIL = "viewer@sqe.test"
+VIEWER_EMAIL = "i243070@isb.nu.edu.pk"        # Samiullah (team test account, read-only role)
 
 
 @pytest.fixture
 def viewer_login(page, live_url, team_organizer, shop):
     """A team member who may only *view* orders (no product permissions)."""
-    user = User.objects.create_user(VIEWER_EMAIL, ORGANIZER_PASSWORD)
+    user = User.objects.create_user(VIEWER_EMAIL, ORGANIZER_PASSWORD, fullname="Samiullah")
     with scopes_disabled():
         team = Team.objects.create(organizer=team_organizer, name="Read-only", all_events=True,
                                    limit_event_permissions={"event.orders:read": True})
