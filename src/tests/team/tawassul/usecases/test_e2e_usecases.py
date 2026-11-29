@@ -23,7 +23,7 @@ from pretix.base.models import (
 
 from ..conftest import available, orders
 from ..flows import (
-    ORDER_URL, add_to_cart, buy, choose_bank_transfer, confirm_order,
+    CUSTOMER_EMAIL, ORDER_URL, add_to_cart, buy, choose_bank_transfer, confirm_order,
     expect_alert, fill_contact, proceed_to_checkout, set_quantity,
 )
 
@@ -211,7 +211,7 @@ def test_uc3_main_checkout_one_ticket(page, shop_url, shop, team_item, team_quot
         order = Order.objects.get(code=code)
         assert order.secret == secret
         assert order.status == Order.STATUS_PENDING
-        assert order.email == "customer@sqe.test"
+        assert order.email == CUSTOMER_EMAIL
         assert order.positions.count() == 1 and order.total == Decimal("50.00")
         assert CartPosition.objects.count() == 0            # cart turned into the order
     assert available(team_quota) == 9                      # shared record consumed

@@ -24,9 +24,9 @@ from pretix.base.models import Order, Quota, Team, User
 # the same thread for database assertions.
 os.environ.setdefault("DJANGO_ALLOW_ASYNC_UNSAFE", "true")
 
-ORGANIZER_EMAIL = "organizer@sqe.test"
+ORGANIZER_EMAIL = "i243100@isb.nu.edu.pk"     # Tawassul (team test account)
 ORGANIZER_PASSWORD = "Sqe-Organizer-2026!"
-CUSTOMER_EMAIL = "customer@sqe.test"
+CUSTOMER_EMAIL = "i243070@isb.nu.edu.pk"      # Samiullah (team test account)
 
 
 @pytest.fixture(scope="session")
@@ -65,6 +65,7 @@ def live_url(live_server, settings, browser):
     # (pretix/presale/style.py); the test settings leave STATIC_ROOT empty.
     settings.STATIC_ROOT = os.path.join(os.path.dirname(pretix.__file__), "static")
     settings.SITE_URL = live_server.url
+    settings.PRETIX_INSTANCE_NAME = "pretix-sqe"
     yield live_server.url
     # Close the browser before pytest-django resets the database; an open page
     # still talking to the live server otherwise leaves SQLite tables locked.
@@ -145,7 +146,8 @@ def shop_url(live_url, shop):
 @pytest.fixture
 def organizer_user(team_organizer, team_event):
     """A back-office user with full rights on the team event."""
-    user = retry_if_locked(lambda: User.objects.create_user(ORGANIZER_EMAIL, ORGANIZER_PASSWORD))
+    user = retry_if_locked(lambda: User.objects.create_user(ORGANIZER_EMAIL, ORGANIZER_PASSWORD,
+                                                                      fullname="Tawassul Akbar"))
     with scopes_disabled():
         team = Team.objects.create(
             organizer=team_organizer, name="SQE organizers",

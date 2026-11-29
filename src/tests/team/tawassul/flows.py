@@ -8,7 +8,7 @@ import re
 
 from playwright.sync_api import Page, expect
 
-CUSTOMER_EMAIL = "customer@sqe.test"
+CUSTOMER_EMAIL = "i243070@isb.nu.edu.pk"      # Samiullah (team test account)
 ORDER_URL = re.compile(r"/order/(?P<code>[A-Z0-9]+)/(?P<secret>[a-z0-9]+)/")
 
 
